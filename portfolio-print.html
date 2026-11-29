@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="author" content="Luis Alexis Calvillo Deveze">
+    <meta name="description" content="A print-ready portfolio of robotics, embedded systems, and simulation projects by Luis Alexis Calvillo Deveze.">
+    <title>Luis Alexis Calvillo Deveze — Portfolio</title>
+    <style>
+      :root {
+        --ink: #1c1b1d;
+        --muted: #625e61;
+        --line: #e5e0e1;
+        --accent: #bd303d;
+        --wash: #fbf5f5;
+        --mono: "Consolas", "Courier New", monospace;
+        --sans: "Arial", "Helvetica", sans-serif;
+      }
+
+      * { box-sizing: border-box; }
+      html { background: #eae7e7; color: var(--ink); font-family: var(--sans); }
+      body { margin: 0; }
+      a { color: inherit; }
+      .sheet {
+        position: relative;
+        width: 8.5in;
+        height: 11in;
+        margin: 24px auto;
+        padding: .62in .68in .55in;
+        overflow: hidden;
+        background: #fff;
+        box-shadow: 0 10px 35px #18111420;
+      }
+      .topline { display: flex; align-items: center; justify-content: space-between; padding-bottom: 14px; border-bottom: 2px solid var(--accent); }
+      .wordmark { color: var(--ink); font-size: 22px; font-weight: 700; letter-spacing: -2px; text-decoration: none; }
+      .wordmark span { color: var(--accent); }
+      .folio, .eyebrow, .tag, .project-kicker { color: var(--muted); font: 700 8px var(--mono); letter-spacing: 1.2px; text-transform: uppercase; }
+      .folio { margin: 0; }
+      .intro { display: grid; grid-template-columns: 1fr 2.05in; gap: 30px; align-items: center; margin-top: 40px; }
+      .eyebrow { margin: 0 0 13px; }
+      h1 { max-width: 440px; margin: 0; font-size: 37px; line-height: 1.02; letter-spacing: -1.9px; font-weight: 700; }
+      h1 span { color: var(--accent); }
+      .profile { margin: 18px 0 0; color: #474347; font-size: 13px; line-height: 1.7; }
+      .portrait { display: block; width: 2.05in; height: 2.55in; border: 1px solid var(--line); border-radius: 4px; background: #f4f2f1; object-fit: cover; object-position: center 32%; }
+      .links { display: flex; flex-wrap: wrap; gap: 9px 18px; margin-top: 22px; }
+      .links a, .resume-link, .project-link { color: var(--accent); font-size: 10px; font-weight: 700; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; overflow-wrap: anywhere; }
+      .interests { margin-top: 42px; padding: 21px 22px 23px; border: 1px solid var(--line); border-left: 3px solid var(--accent); background: var(--wash); }
+      h2 { margin: 0; font-size: 19px; line-height: 1.2; letter-spacing: -.5px; }
+      .interest-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; margin-top: 20px; }
+      .interest { padding-top: 12px; border-top: 1px solid #dcd4d5; }
+      .interest-index { display: block; margin-bottom: 8px; color: var(--accent); font: 700 9px var(--mono); }
+      .interest strong { font-size: 12px; line-height: 1.4; }
+      .about { max-width: 610px; margin: 30px 0 0; color: var(--muted); font-size: 11px; line-height: 1.65; }
+      .resume-callout { display: flex; justify-content: space-between; align-items: center; gap: 14px; margin-top: 23px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 3px; }
+      .resume-callout p { margin: 0; color: var(--muted); font-size: 10px; line-height: 1.5; }
+      .resume-callout strong { color: var(--ink); }
+      .sheet-footer { position: absolute; right: .68in; bottom: .38in; left: .68in; display: flex; justify-content: space-between; padding-top: 10px; border-top: 1px solid var(--line); color: var(--muted); font: 8px var(--mono); }
+      .sheet-footer a { color: var(--accent); text-decoration: none; }
+      .projects-title { margin: 30px 0 7px; font-size: 29px; letter-spacing: -1.2px; }
+      .projects-lede { max-width: 570px; margin: 0; color: var(--muted); font-size: 10px; line-height: 1.55; }
+      .project-list { margin-top: 22px; }
+      .project { display: grid; grid-template-columns: 2.15in 1fr; gap: 22px; min-height: 2.38in; padding: 15px 0; border-top: 1px solid var(--line); }
+      .project-figure { margin: 0; }
+      .project-figure img { display: block; width: 2.15in; height: 1.52in; border-radius: 3px; background: #f0eeee; object-fit: cover; }
+      .project-figure .rocky-image { object-position: center 47%; }
+      .project-figure figcaption { margin-top: 7px; color: #625e61; font-size: 9px; line-height: 1.4; }
+      .project-figure figcaption a { color: inherit; text-decoration-color: var(--accent); text-underline-offset: 2px; }
+      .project-kicker { margin: 1px 0 7px; color: var(--accent); font-size: 8px; }
+      .project h3 { margin: 0; font-size: 17px; line-height: 1.2; letter-spacing: -.4px; }
+      .project-description { margin: 9px 0 10px; color: #474347; font-size: 12px; line-height: 1.5; }
+      .project-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 10px; }
+      .tag { padding: 4px 6px; border: 1px solid var(--line); border-radius: 2px; font-size: 7px; letter-spacing: .3px; }
+      .project-link { font-size: 9px; }
+      .endnote { margin-top: 16px; color: var(--muted); font-size: 9px; line-height: 1.5; }
+      .endnote strong { color: var(--ink); }
+      @page { size: letter; margin: 0; }
+      @media screen and (max-width: 700px) {
+        .sheet { width: 100%; height: auto; min-height: 11in; margin: 0 auto 16px; padding: 32px 24px 70px; }
+        .intro { grid-template-columns: 1fr 115px; gap: 18px; margin-top: 28px; }
+        h1 { font-size: clamp(26px, 8vw, 37px); }
+        .portrait { width: 115px; height: 145px; }
+        .interest-grid { grid-template-columns: 1fr; gap: 12px; }
+        .interests { margin-top: 28px; }
+        .interest { display: grid; grid-template-columns: 25px 1fr; gap: 8px; align-items: start; padding-top: 10px; }
+        .interest-index { margin: 0; }
+        .project { grid-template-columns: 1fr; gap: 12px; padding: 18px 0; }
+        .project-figure img { width: 100%; height: 190px; }
+        .sheet-footer { right: 24px; bottom: 24px; left: 24px; }
+      }
+      @media print {
+        html { background: #fff; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+        .sheet { margin: 0; box-shadow: none; break-after: page; page-break-after: always; }
+        .sheet:last-child { break-after: auto; page-break-after: auto; }
+        a { color: var(--accent); }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <section class="sheet" aria-labelledby="portfolio-title">
+        <header class="topline">
+          <a class="wordmark" href="https://alexis-c-d.github.io/alexis-portfolio/" aria-label="Portfolio website">LA<span>.</span></a>
+          <p class="folio">Robotics · Embedded systems · Simulation</p>
+        </header>
+        <div class="intro">
+          <div>
+            <p class="eyebrow">Robotics &amp; telecommunications engineering</p>
+            <h1 id="portfolio-title">Luis Alexis<br><span>Calvillo Deveze.</span></h1>
+            <p class="profile">A robotics and telecommunications engineering student drawn to hands-on systems and thoughtful experiments. Exploring the space where embedded systems, robotics, and simulation meet—building, testing, and learning one project at a time.</p>
+            <nav class="links" aria-label="Professional links">
+              <a href="https://www.linkedin.com/in/alexiscalvillo/">LinkedIn profile</a>
+              <a href="https://github.com/Alexis-c-d">GitHub profile</a>
+            </nav>
+          </div>
+          <img class="portrait" src="assets/luis-alexis-calvillo-cutout.png" alt="Portrait of Luis Alexis Calvillo Deveze">
+        </div>
+        <section class="interests" aria-labelledby="interests-title">
+          <p class="eyebrow">Areas of interest</p>
+          <h2 id="interests-title">What I’m exploring</h2>
+          <div class="interest-grid">
+            <div class="interest"><span class="interest-index">01</span><strong>Embedded systems</strong></div>
+            <div class="interest"><span class="interest-index">02</span><strong>Robotics, motion planning &amp; control</strong></div>
+            <div class="interest"><span class="interest-index">03</span><strong>Digital-twin simulation</strong></div>
+          </div>
+        </section>
+        <p class="about">My projects range from a 3D-printable pentapod robot to embedded hardware prototypes and research into physics simulation. I enjoy working across mechanical design, electronics, and software—and sharing what I learn along the way.</p>
+        <div class="resume-callout">
+          <p><strong>Want the full background?</strong><br>This portfolio complements the separate resume PDF.</p>
+          <a class="resume-link" href="https://alexis-c-d.github.io/alexis-portfolio/assets/Luis-Alexis-Calvillo-Deveze-Resume.pdf">Open existing resume PDF ↗</a>
+        </div>
+        <footer class="sheet-footer">
+          <a href="https://alexis-c-d.github.io/alexis-portfolio/">alexis-c-d.github.io/alexis-portfolio</a>
+          <span>01 / 02</span>
+        </footer>
+      </section>
+
+      <section class="sheet" id="projects-page" aria-labelledby="projects-title">
+        <header class="topline">
+          <a class="wordmark" href="https://alexis-c-d.github.io/alexis-portfolio/" aria-label="Portfolio website">LA<span>.</span></a>
+          <p class="folio">Selected projects</p>
+        </header>
+        <p class="eyebrow" style="margin-top: 28px;">Robotics / Embedded systems / Research</p>
+        <h2 class="projects-title" id="projects-title">Selected projects</h2>
+        <p class="projects-lede">A few projects that reflect my interest in robotics, embedded hardware, and simulation. Follow each link for project details and source files.</p>
+
+        <div class="project-list">
+          <article class="project">
+            <figure class="project-figure">
+              <img class="rocky-image" src="assets/rocky-build.jpg" alt="Rocky pentapod robot prototype with its builder">
+              <figcaption>Authentic prototype photo from the Rocky project repository.</figcaption>
+            </figure>
+            <div>
+              <p class="project-kicker">01 / Robotics · Work in progress</p>
+              <h3>Rocky Pentapod Robot</h3>
+              <p class="project-description">A custom, 3D-printable pentapod built around Feetech STS3215 smart serial bus servos. The repository includes editable SolidWorks parts and assemblies alongside print-ready mesh exports.</p>
+              <div class="project-tags"><span class="tag">SolidWorks</span><span class="tag">3D printing</span><span class="tag">Smart servos</span></div>
+              <a class="project-link" href="https://github.com/Alexis-c-d/rocky-pentapod-robot">View Rocky repository ↗</a>
+            </div>
+          </article>
+
+          <article class="project">
+            <figure class="project-figure">
+              <img src="assets/ue5-illustrative-mobile-robots.jpg" alt="Two autonomous delivery robots outside a modern building">
+              <figcaption>Illustrative photo only · <a href="https://www.pexels.com/photo/delivery-robots-beside-building-8566538/">Kindel Media / Pexels</a> · Not project imagery.</figcaption>
+            </figure>
+            <div>
+              <p class="project-kicker">02 / Simulation · Research</p>
+              <h3>UE5 Digital Twin Research</h3>
+              <p class="project-description">Research evaluating Unreal Engine 5 physics as a simulation environment for differential-drive mobile robots, comparing controlled movement tests with theoretical models.</p>
+              <div class="project-tags"><span class="tag">Unreal Engine 5</span><span class="tag">Digital twins</span><span class="tag">Mobile robots</span></div>
+              <a class="project-link" href="https://github.com/Alexis-c-d/ue5-digital-twin-research">View research repository ↗</a>
+            </div>
+          </article>
+
+          <article class="project">
+            <figure class="project-figure">
+              <img src="assets/beacon-illustrative-electronics.jpg" alt="Microcontroller and LED on a breadboard">
+              <figcaption>Illustrative photo only · <a href="https://www.pexels.com/photo/close-up-of-an-electronics-breadboard-circuit-32894960/">Bmonster Lab / Pexels</a> · Not project hardware.</figcaption>
+            </figure>
+            <div>
+              <p class="project-kicker">03 / Embedded systems · Prototype</p>
+              <h3>Emergency BPM Beacon</h3>
+              <p class="project-description">A hardware proof of concept combining a DE10-Lite FPGA and ESP32 devices to monitor heart-rate input and send alerts over an ESP-NOW guardian link. This is a prototype, not a medical device.</p>
+              <div class="project-tags"><span class="tag">FPGA</span><span class="tag">ESP32</span><span class="tag">ESP-NOW</span></div>
+              <a class="project-link" href="https://github.com/Alexis-c-d/emergency-bpm-beacon">View beacon repository ↗</a>
+            </div>
+          </article>
+        </div>
+        <p class="endnote"><strong>Photo note:</strong> Rocky uses an authentic project photo. The other two images are illustrative only; photo credits are shown beside each image.</p>
+        <footer class="sheet-footer">
+          <span><a href="https://www.linkedin.com/in/alexiscalvillo/">LinkedIn</a> · <a href="https://github.com/Alexis-c-d">GitHub</a></span>
+          <span>02 / 02</span>
+        </footer>
+      </section>
+    </main>
+  </body>
+</html>
